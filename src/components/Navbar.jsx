@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
-import { Search, ShoppingBag, User, Heart, Menu, X } from 'lucide-react';
+import { Search, ShoppingBag, User, Heart, Menu, X, ShieldCheck } from 'lucide-react';
 
-const Navbar = ({ onOpenCart, onOpenWishlist, onOpenLogin, searchQuery, setSearchQuery, cartCount, wishlistCount }) => {
+const Navbar = ({ onOpenCart, onOpenWishlist, onOpenLogin, onOpenAdmin, searchQuery, setSearchQuery, cartCount, wishlistCount }) => {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
 
@@ -86,6 +86,15 @@ const Navbar = ({ onOpenCart, onOpenWishlist, onOpenLogin, searchQuery, setSearc
                 <span className='absolute bottom-0 left-0 w-0 h-0.5 bg-amber-400 transition-all duration-300 group-hover:w-full'></span>
               </a>
             ))}
+
+            {/* Admin Panel Link Added in Navbar */}
+            <button 
+              onClick={onOpenAdmin}
+              className='text-amber-400 hover:text-amber-300 transition-colors py-1 relative group flex items-center gap-1 bg-amber-500/10 px-3 py-1 rounded-lg border border-amber-500/30'
+            >
+              <ShieldCheck size={14} />
+              Admin Panel
+            </button>
           </nav>
         </div>
       </div>
@@ -113,6 +122,15 @@ const Navbar = ({ onOpenCart, onOpenWishlist, onOpenLogin, searchQuery, setSearc
                 {cat.name}
               </a>
             ))}
+
+            {/* Mobile Admin Panel Button */}
+            <button 
+              onClick={() => { setIsMobileMenuOpen(false); onOpenAdmin(); }}
+              className='w-full text-left text-xs font-mono font-bold uppercase tracking-wider text-amber-400 hover:text-amber-300 py-2 flex items-center gap-2'
+            >
+              <ShieldCheck size={14} />
+              Admin Panel
+            </button>
           </div>
         </div>
       )}
