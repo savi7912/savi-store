@@ -1,7 +1,6 @@
 import React, { useState } from 'react';
 import set from '../assets/set.png';
 import dress from '../assets/dress.png';
-import women_Handbags from '../assets/women-handbags.png';
 import hat from '../assets/hat.png';
 import red_shoes from '../assets/red_shoes.png';
 import { ArrowUpRight, Sparkles, X, ShoppingBag, Eye, Heart, Plus, Minus } from 'lucide-react';
@@ -59,7 +58,7 @@ const Collection = ({ onAddToCart, wishlistItems = [], onToggleWishlist }) => {
             count: '448', 
             color: 'bg-rose-50 hover:bg-rose-100/80',
             textColor: 'text-rose-950', 
-            image: women_Handbags,
+            image: 'https://images.unsplash.com/photo-1584917865442-de89df76afd3?w=600&auto=format&fit=crop&q=80',
             description: 'Sculpted from full-grain Italian leather, combining utilitarian storage with uncompromising elegance.',
             products: [
                 { id: 3001, name: 'Classic Leather Tote', type: 'bag', options: ['Pebble Black', 'Cognac Brown', 'Ecru White'], price: '$180.00', oldPrice: '$240.00', image: 'https://images.unsplash.com/photo-1584917865442-de89df76afd3?w=600&auto=format&fit=crop&q=80', description: 'Spacious everyday tote crafted from pebble-grain Italian leather.' },
