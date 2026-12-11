@@ -1,92 +1,12 @@
 import React, { useState } from 'react';
 import { ChevronLeft, ChevronRight, Heart, ShoppingBag, Eye, X, Plus, Minus } from 'lucide-react';
-import women2 from '../assets/women2.png';
-import women3 from '../assets/women3.png';
-import men3 from '../assets/men3.png';
-import men4 from '../assets/men4.png';
-import pants2 from '../assets/pants2.png';
-import shirts3 from '../assets/shirts3.png';
-import kids3 from '../assets/kids3.png';
 
-const Products = ({ searchQuery = '', onAddToCart, wishlistItems = [], onToggleWishlist }) => {
+const Products = ({ products = [], searchQuery = '', onAddToCart, wishlistItems = [], onToggleWishlist }) => {
     const [currentIndex, setCurrentIndex] = useState(0);
     const [quickViewProduct, setQuickViewProduct] = useState(null);
     const [selectedSize, setSelectedSize] = useState('M');
     const [quantity, setQuantity] = useState(1);
     const [toast, setToast] = useState('');
-
-    const products = [
-        {
-            id: 101,
-            tag: 'RUNWAY EDIT',
-            name: 'Structured Trench Coat',
-            category: 'Jacket Coat Winter Outerwear',
-            price: '$149.99',
-            oldPrice: '$210.00',
-            description: 'Immaculately cut wool-blend trench coat featuring classic lapels and a self-tie waist belt for refined silhouette definition.',
-            image: women3
-        },
-        {
-            id: 102,
-            tag: 'BESTSELLER',
-            name: 'Silk Satin Slip Dress',
-            category: 'Dress Summer Women Silk',
-            price: '$89.99',
-            oldPrice: '$120.00',
-            description: 'Fluid silk-satin midi dress with delicate shoulder straps and a bias-cut drape that moves gracefully with every step.',
-            image: women2
-        },
-        {
-            id: 103,
-            tag: 'LIMITED DROP',
-            name: 'Heavyweight Cotton Hoodie',
-            category: 'Shirt Sweater Hoodie Men',
-            price: '$75.00',
-            oldPrice: '$95.00',
-            description: 'Crafted from plush 450gsm organic cotton fleece. Designed with an oversized boxy fit for modern luxury streetwear appeal.',
-            image: men4
-        },
-        {
-            id: 104,
-            tag: 'NEW SEASON',
-            name: 'Pleated Tailored Trousers',
-            category: 'Pants Trousers Denim Suit',
-            price: '$92.50',
-            oldPrice: '$130.00',
-            description: 'High-waisted pleated trousers tailored from breathable tropical wool. An essential foundation for contemporary tailoring.',
-            image: pants2
-        },
-        {
-            id: 105,
-            tag: 'EXCLUSIVE',
-            name: 'Minimalist Leather Loafers',
-            category: 'Shoes Footwear Leather',
-            price: '$115.00',
-            oldPrice: '$160.00',
-            description: 'Handcrafted smooth calfskin leather loafers featuring a sleek almond toe and cushioned leather insole.',
-            image: men3
-        },
-        {
-            id: 106,
-            tag: 'ARCHIVE',
-            name: 'Oversized Poplin Shirt',
-            category: 'Shirt Blouse Cotton',
-            price: '$65.00',
-            oldPrice: '$85.00',
-            description: 'Crisp organic cotton poplin shirt tailored with dropped shoulders and pearl buttons for effortless smart-casual layering.',
-            image: shirts3
-        },
-        {
-            id: 107,
-            tag: 'KIDS LUXURY',
-            name: 'Junior Classic Denim Jacket',
-            category: 'Kids Jacket Denim',
-            price: '$55.00',
-            oldPrice: '$75.00',
-            description: 'Miniature version of our signature adult denim jacket, stone-washed for authentic vintage softness and durability.',
-            image: kids3
-        }
-    ];
 
     const showToast = (message) => {
         setToast(message);
@@ -98,7 +18,7 @@ const Products = ({ searchQuery = '', onAddToCart, wishlistItems = [], onToggleW
 
     const filteredProducts = queryWords.length > 0
         ? products.filter((product) => {
-            const targetText = `${product.name} ${product.category}`.toLowerCase();
+            const targetText = `${product.name || product.title || ''} ${product.category || ''}`.toLowerCase();
             return queryWords.some(word => targetText.includes(word));
           })
         : products;
@@ -143,6 +63,7 @@ const Products = ({ searchQuery = '', onAddToCart, wishlistItems = [], onToggleW
                 <div className='grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8'>
                     {currentProducts.map((product, idx) => {
                         const isLiked = wishlistItems.some(item => item.id === product.id);
+                        const productName = product.name || product.title;
 
                         return (
                             <div
@@ -157,14 +78,16 @@ const Products = ({ searchQuery = '', onAddToCart, wishlistItems = [], onToggleW
                                 data-aos-delay={idx * 100}
                             >
                                 <div className='absolute top-4 left-4 z-10 bg-black/70 backdrop-blur-md px-3 py-1 rounded-full border border-white/10 text-[10px] font-mono tracking-widest text-amber-400 uppercase'>
-                                    {product.tag}
+                                    {product.tag || 'NEW'}
                                 </div>
 
                                 <button
                                     onClick={(e) => {
                                         e.stopPropagation();
-                                        onToggleWishlist(product);
-                                        showToast(isLiked ? 'Removed from Wishlist' : 'Added to Wishlist ❤️');
+                                        if (onToggleWishlist) {
+                                            onToggleWishlist(product);
+                                            showToast(isLiked ? 'Removed from Wishlist' : 'Added to Wishlist ❤️');
+                                        }
                                     }}
                                     className='absolute top-4 right-4 z-10 w-10 h-10 rounded-full bg-black/70 backdrop-blur-md border border-white/10 flex items-center justify-center hover:bg-white hover:text-neutral-950 transition-all shadow-lg text-white'
                                 >
@@ -174,7 +97,7 @@ const Products = ({ searchQuery = '', onAddToCart, wishlistItems = [], onToggleW
                                 <div className='relative h-80 overflow-hidden bg-white p-6 flex items-center justify-center border-b border-neutral-100'>
                                     <img 
                                         src={product.image} 
-                                        alt={product.name} 
+                                        alt={productName} 
                                         className='w-full h-full object-contain mix-blend-multiply transition-transform duration-700 group-hover:scale-105' 
                                     />
                                     
@@ -194,20 +117,23 @@ const Products = ({ searchQuery = '', onAddToCart, wishlistItems = [], onToggleW
 
                                 <div className='p-6 flex items-center justify-between bg-neutral-900'>
                                     <div>
-                                        <h3 className='font-bold text-sm text-white tracking-wide mb-1'>{product.name}</h3>
+                                        <h3 className='font-bold text-sm text-white tracking-wide mb-1'>{productName}</h3>
                                         <div className='flex items-center gap-2'>
                                             <span className='text-amber-400 font-extrabold text-xs'>{product.price}</span>
-                                            <span className='text-neutral-500 line-through text-[11px]'>{product.oldPrice}</span>
+                                            {product.oldPrice && (
+                                                <span className='text-neutral-500 line-through text-[11px]'>{product.oldPrice}</span>
+                                            )}
                                         </div>
                                     </div>
                                     <button 
                                         onClick={(e) => {
                                             e.stopPropagation();
-                                            setQuickViewProduct(product);
-                                            setSelectedSize('M');
-                                            setQuantity(1);
+                                            if (onAddToCart) {
+                                                onAddToCart(product, 'M', 1);
+                                            }
                                         }}
                                         className='w-9 h-9 rounded-full bg-neutral-800 hover:bg-white hover:text-neutral-950 text-white flex items-center justify-center transition-colors shadow'
+                                        title='Add to Bag'
                                     >
                                         <ShoppingBag size={15} />
                                     </button>
@@ -229,15 +155,15 @@ const Products = ({ searchQuery = '', onAddToCart, wishlistItems = [], onToggleW
                             <div className='h-80 rounded-2xl overflow-hidden bg-white border border-neutral-200 p-6 flex items-center justify-center shadow-inner'>
                                 <img 
                                     src={quickViewProduct.image} 
-                                    alt={quickViewProduct.name} 
+                                    alt={quickViewProduct.name || quickViewProduct.title} 
                                     className='w-full h-full object-contain mix-blend-multiply' 
                                 />
                             </div>
 
                             <div className='flex flex-col justify-between space-y-4'>
                                 <div>
-                                    <span className='text-[10px] font-mono tracking-widest text-amber-400 uppercase'>{quickViewProduct.tag}</span>
-                                    <h3 className='text-2xl sm:text-3xl font-light tracking-tight mt-1 text-white'>{quickViewProduct.name}</h3>
+                                    <span className='text-[10px] font-mono tracking-widest text-amber-400 uppercase'>{quickViewProduct.tag || 'NEW'}</span>
+                                    <h3 className='text-2xl sm:text-3xl font-light tracking-tight mt-1 text-white'>{quickViewProduct.name || quickViewProduct.title}</h3>
                                     <p className='text-xl font-bold text-amber-400 mt-1'>{quickViewProduct.price}</p>
                                     <p className='text-neutral-400 text-xs sm:text-sm mt-3 font-light leading-relaxed'>{quickViewProduct.description}</p>
                                 </div>

@@ -9,23 +9,20 @@ const AdminPanel = ({ onClose, products, setProducts }) => {
     const [isAuthenticated, setIsAuthenticated] = useState(false);
     const [error, setError] = useState('');
 
-    // Naya product add karne ke liye states
     const [newTitle, setNewTitle] = useState('');
     const [newPrice, setNewPrice] = useState('');
     const [newCategory, setNewCategory] = useState('');
 
-    // Step 1: Username & Password Verification
     const handleLoginSubmit = (e) => {
         e.preventDefault();
         if (username === 'admin' && password === 'savi123') {
             setError('');
-            setStep(2); // Two-step validation ke agle step par jana (PIN)
+            setStep(2);
         } else {
             setError('Galat username ya password hai!');
         }
     };
 
-    // Step 2: Two-step validation (Security PIN)
     const handleOtpSubmit = (e) => {
         e.preventDefault();
         if (otpCode === '7890') {
@@ -36,21 +33,27 @@ const AdminPanel = ({ onClose, products, setProducts }) => {
         }
     };
 
-    // Product Add karne ka function
     const handleAddProduct = (e) => {
         e.preventDefault();
         if (!newTitle || !newPrice) return;
-        
+
+        const cleanTitle = newTitle.trim();
+        const formattedPrice = newPrice.trim().startsWith('$') ? newPrice.trim() : `$${newPrice.trim()}`;
+
         const newProd = {
             id: Date.now(),
-            title: newTitle,
-            price: newPrice,
+            tag: 'NEW ARRIVAL',
+            name: cleanTitle,
+            title: cleanTitle,
+            price: formattedPrice,
+            oldPrice: '$350.00',
             category: newCategory || 'Luxury',
+            description: 'Newly added exclusive item from Admin Portal.',
             image: 'https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&q=80&w=800'
         };
 
         if (setProducts) {
-            setProducts([newProd, ...products]);
+            setProducts([newProd, ...(products || [])]);
         }
         setNewTitle('');
         setNewPrice('');
@@ -58,18 +61,17 @@ const AdminPanel = ({ onClose, products, setProducts }) => {
         alert('Product successfully add ho gaya!');
     };
 
-    // Product Delete karne ka function
     const handleDeleteProduct = (id) => {
-        if (setProducts) {
+        if (setProducts && products) {
             setProducts(products.filter(p => p.id !== id));
         }
     };
 
     return (
         <div className='fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md'>
-            <div className='relative bg-white border border-neutral-200 rounded-3xl p-6 md:p-8 max-w-2xl w-full shadow-2xl max-h-[90vh] overflow-y-auto'>
+            <div className='relative bg-white border border-neutral-200 rounded-3xl p-6 md:p-8 max-w-2xl w-full shadow-2xl max-h-[90vh] overflow-y-auto text-neutral-900'>
                 {onClose && (
-                    <button onClick={onClose} className='absolute top-5 right-5 p-2 rounded-full bg-neutral-100 hover:bg-neutral-200'>
+                    <button onClick={onClose} className='absolute top-5 right-5 p-2 rounded-full bg-neutral-100 hover:bg-neutral-200 text-neutral-700'>
                         <X size={20} />
                     </button>
                 )}
@@ -149,7 +151,6 @@ const AdminPanel = ({ onClose, products, setProducts }) => {
                     </div>
                 ) : (
                     <div>
-                        {/* Header & Stats */}
                         <div className='flex flex-col sm:flex-row items-start sm:items-center justify-between border-b border-neutral-200 pb-4 mb-6 gap-4'>
                             <div>
                                 <div className='flex items-center gap-2'>
@@ -166,7 +167,6 @@ const AdminPanel = ({ onClose, products, setProducts }) => {
                             </button>
                         </div>
 
-                        {/* Quick Stats Grid */}
                         <div className='grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6'>
                             <div className='bg-neutral-50 border border-neutral-200 p-4 rounded-2xl flex items-center gap-3'>
                                 <Package className='text-amber-600' size={24} />
@@ -191,7 +191,6 @@ const AdminPanel = ({ onClose, products, setProducts }) => {
                             </div>
                         </div>
 
-                        {/* Add Product Form */}
                         <div className='bg-neutral-50 border border-neutral-200 p-5 rounded-2xl mb-6'>
                             <h3 className='text-xs uppercase font-mono tracking-widest font-bold text-neutral-800 mb-3'>Add New Product to Store</h3>
                             <form onSubmit={handleAddProduct} className='grid grid-cols-1 sm:grid-cols-3 gap-3'>
@@ -217,16 +216,15 @@ const AdminPanel = ({ onClose, products, setProducts }) => {
                             </form>
                         </div>
 
-                        {/* Product Management List */}
                         <div>
                             <h3 className='text-xs uppercase font-mono tracking-widest font-bold text-neutral-800 mb-3'>Existing Inventory Management</h3>
                             <div className='max-h-48 overflow-y-auto space-y-2 pr-1'>
                                 {products && products.map((prod) => (
                                     <div key={prod.id} className='flex items-center justify-between bg-white border border-neutral-200 p-3 rounded-xl'>
                                         <div className='flex items-center gap-3'>
-                                            <img src={prod.image} alt={prod.title} className='w-10 h-10 object-cover rounded-lg' />
+                                            <img src={prod.image} alt={prod.name || prod.title} className='w-10 h-10 object-cover rounded-lg' />
                                             <div>
-                                                <h4 className='text-xs font-bold text-neutral-900'>{prod.title}</h4>
+                                                <h4 className='text-xs font-bold text-neutral-900'>{prod.name || prod.title}</h4>
                                                 <p className='text-[10px] text-neutral-500 font-mono'>{prod.price}</p>
                                             </div>
                                         </div>

@@ -9,15 +9,106 @@ import Collection from './components/Collection'
 import Deals from './components/Deals'
 import Footer from './components/Footer'
 import LoginModal from './components/LoginModal'
+import AdminPanel from './components/AdminPanel'
 import { X, ShoppingBag, Trash2, Heart } from 'lucide-react'
+
+import women2 from './assets/women2.png'
+import women3 from './assets/women3.png'
+import men3 from './assets/men3.png'
+import men4 from './assets/men4.png'
+import pants2 from './assets/pants2.png'
+import shirts3 from './assets/shirts3.png'
+import kids3 from './assets/kids3.png'
+
+const initialProducts = [
+  {
+    id: 101,
+    tag: 'RUNWAY EDIT',
+    name: 'Structured Trench Coat',
+    title: 'Structured Trench Coat',
+    category: 'Jacket Coat Winter Outerwear',
+    price: '$149.99',
+    oldPrice: '$210.00',
+    description: 'Immaculately cut wool-blend trench coat featuring classic lapels and a self-tie waist belt for refined silhouette definition.',
+    image: women3
+  },
+  {
+    id: 102,
+    tag: 'BESTSELLER',
+    name: 'Silk Satin Slip Dress',
+    title: 'Silk Satin Slip Dress',
+    category: 'Dress Summer Women Silk',
+    price: '$89.99',
+    oldPrice: '$120.00',
+    description: 'Fluid silk-satin midi dress with delicate shoulder straps and a bias-cut drape that moves gracefully with every step.',
+    image: women2
+  },
+  {
+    id: 103,
+    tag: 'LIMITED DROP',
+    name: 'Heavyweight Cotton Hoodie',
+    title: 'Heavyweight Cotton Hoodie',
+    category: 'Shirt Sweater Hoodie Men',
+    price: '$75.00',
+    oldPrice: '$95.00',
+    description: 'Crafted from plush 450gsm organic cotton fleece. Designed with an oversized boxy fit for modern luxury streetwear appeal.',
+    image: men4
+  },
+  {
+    id: 104,
+    tag: 'NEW SEASON',
+    name: 'Pleated Tailored Trousers',
+    title: 'Pleated Tailored Trousers',
+    category: 'Pants Trousers Denim Suit',
+    price: '$92.50',
+    oldPrice: '$130.00',
+    description: 'High-waisted pleated trousers tailored from breathable tropical wool. An essential foundation for contemporary tailoring.',
+    image: pants2
+  },
+  {
+    id: 105,
+    tag: 'EXCLUSIVE',
+    name: 'Minimalist Leather Loafers',
+    title: 'Minimalist Leather Loafers',
+    category: 'Shoes Footwear Leather',
+    price: '$115.00',
+    oldPrice: '$160.00',
+    description: 'Handcrafted smooth calfskin leather loafers featuring a sleek almond toe and cushioned leather insole.',
+    image: men3
+  },
+  {
+    id: 106,
+    tag: 'ARCHIVE',
+    name: 'Oversized Poplin Shirt',
+    title: 'Oversized Poplin Shirt',
+    category: 'Shirt Blouse Cotton',
+    price: '$65.00',
+    oldPrice: '$85.00',
+    description: 'Crisp organic cotton poplin shirt tailored with dropped shoulders and pearl buttons for effortless smart-casual layering.',
+    image: shirts3
+  },
+  {
+    id: 107,
+    tag: 'KIDS LUXURY',
+    name: 'Junior Classic Denim Jacket',
+    title: 'Junior Classic Denim Jacket',
+    category: 'Kids Jacket Denim',
+    price: '$55.00',
+    oldPrice: '$75.00',
+    description: 'Miniature version of our signature adult denim jacket, stone-washed for authentic vintage softness and durability.',
+    image: kids3
+  }
+];
 
 const App = () => {
   const [isCartOpen, setIsCartOpen] = useState(false);
   const [isWishlistOpen, setIsWishlistOpen] = useState(false);
   const [isLoginOpen, setIsLoginOpen] = useState(false);
+  const [isAdminOpen, setIsAdminOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
   const [cartItems, setCartItems] = useState([]); 
   const [wishlistItems, setWishlistItems] = useState([]);
+  const [products, setProducts] = useState(initialProducts);
 
   useEffect(() => {
     AOS.init({
@@ -31,6 +122,7 @@ const App = () => {
   const handleAddToCart = (product, size, quantity) => {
     const newItem = {
       ...product,
+      name: product.name || product.title,
       cartId: Date.now(),
       selectedSize: size || 'M',
       quantity: quantity || 1
@@ -53,7 +145,7 @@ const App = () => {
   };
 
   const subtotal = cartItems.reduce((acc, item) => {
-    const cleanPrice = parseFloat(item.price.replace('$', ''));
+    const cleanPrice = parseFloat(String(item.price).replace('$', '')) || 0;
     return acc + (cleanPrice * item.quantity);
   }, 0);
 
@@ -63,6 +155,7 @@ const App = () => {
         onOpenCart={() => setIsCartOpen(true)} 
         onOpenWishlist={() => setIsWishlistOpen(true)}
         onOpenLogin={() => setIsLoginOpen(true)}
+        onOpenAdmin={() => setIsAdminOpen(true)}
         searchQuery={searchQuery}
         setSearchQuery={setSearchQuery}
         cartCount={cartItems.length}
@@ -77,6 +170,7 @@ const App = () => {
       
       <div id="products">
         <Products 
+          products={products}
           searchQuery={searchQuery} 
           onAddToCart={handleAddToCart}
           wishlistItems={wishlistItems}
@@ -223,6 +317,14 @@ const App = () => {
         isOpen={isLoginOpen} 
         onClose={() => setIsLoginOpen(false)} 
       />
+
+      {isAdminOpen && (
+        <AdminPanel 
+          onClose={() => setIsAdminOpen(false)}
+          products={products}
+          setProducts={setProducts}
+        />
+      )}
     </div>
   )
 }
