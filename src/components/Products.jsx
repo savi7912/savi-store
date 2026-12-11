@@ -1,12 +1,22 @@
 import React, { useState } from 'react';
 import { ChevronLeft, ChevronRight, Heart, ShoppingBag, Eye, X, Plus, Minus } from 'lucide-react';
+import { images } from '../assets/images';
 
-const Products = ({ products = [], searchQuery = '', onAddToCart, wishlistItems = [], onToggleWishlist }) => {
+const DEFAULT_PRODUCTS = [
+    { id: 101, tag: 'BESTSELLER', name: 'Tailored Silk Dress', category: 'Women', price: '$129.00', oldPrice: '$165.00', image: images.women1, description: 'Breathable luxury silk-blend silhouette designed for effortless day-to-evening transitions.' },
+    { id: 102, tag: 'NEW ARRIVAL', name: 'Structured Wool Blazer', category: 'Men', price: '$189.00', oldPrice: '$240.00', image: images.men3, description: 'Immaculately tailored wool-blend blazer with sharp lapels and satin lining.' },
+    { id: 103, tag: 'LIMITED', name: 'Signature Leather Sneakers', category: 'Shoes', price: '$145.00', oldPrice: '$180.00', image: images.shoes2, description: 'Hand-finished low-profile calfskin sneakers engineered for all-day comfort.' },
+    { id: 104, tag: 'TRENDING', name: 'Italian Linen Shirt', category: 'Shirts', price: '$95.00', oldPrice: '$125.00', image: images.shirts3, description: 'Lightweight pure linen shirt crafted for crisp warm-weather sophistication.' },
+];
+
+const Products = ({ products, searchQuery = '', onAddToCart, wishlistItems = [], onToggleWishlist }) => {
     const [currentIndex, setCurrentIndex] = useState(0);
     const [quickViewProduct, setQuickViewProduct] = useState(null);
     const [selectedSize, setSelectedSize] = useState('M');
     const [quantity, setQuantity] = useState(1);
     const [toast, setToast] = useState('');
+
+    const productList = products && products.length > 0 ? products : DEFAULT_PRODUCTS;
 
     const showToast = (message) => {
         setToast(message);
@@ -17,11 +27,11 @@ const Products = ({ products = [], searchQuery = '', onAddToCart, wishlistItems 
     const queryWords = query ? query.split(/\s+/) : [];
 
     const filteredProducts = queryWords.length > 0
-        ? products.filter((product) => {
+        ? productList.filter((product) => {
             const targetText = `${product.name || product.title || ''} ${product.category || ''}`.toLowerCase();
             return queryWords.some(word => targetText.includes(word));
           })
-        : products;
+        : productList;
 
     const itemsPerPage = 4;
     const totalSlides = Math.max(1, Math.ceil(filteredProducts.length / itemsPerPage));

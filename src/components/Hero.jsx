@@ -6,7 +6,7 @@ import greenImg from '../assets/greenImg.png';
 import redImg from '../assets/redImg.png';
 import blueImg from '../assets/blueImg.png';
 
-const Hero = ({ onOpenCart, onOpenWishlist, onOpenLogin, onOpenAdmin, searchQuery, setSearchQuery, cartCount, wishlistCount }) => {
+const Hero = ({ onOpenCart, onOpenWishlist, onOpenLogin, searchQuery, setSearchQuery, cartCount, wishlistCount }) => {
     const [currentIndex, setCurrentIndex] = useState(0);
 
     const slides = [
@@ -60,7 +60,6 @@ const Hero = ({ onOpenCart, onOpenWishlist, onOpenLogin, onOpenAdmin, searchQuer
                 onOpenCart={onOpenCart} 
                 onOpenWishlist={onOpenWishlist}
                 onOpenLogin={onOpenLogin}
-                onOpenAdmin={onOpenAdmin}
                 searchQuery={searchQuery}
                 setSearchQuery={setSearchQuery}
                 cartCount={cartCount}
@@ -108,6 +107,7 @@ const Hero = ({ onOpenCart, onOpenWishlist, onOpenLogin, onOpenAdmin, searchQuer
                             </span>
                         </div>
 
+                        {/* Floating Animation Effect added here */}
                         <div className='relative z-10 animate-bounce duration-1000' style={{ animationDuration: '4s' }} data-aos='zoom-in' data-aos-duration='1000'>
                             <img 
                                 src={currentSlide.image} 
